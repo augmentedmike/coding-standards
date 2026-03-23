@@ -1,0 +1,73 @@
+# Testing Examples
+
+## Single concept per test
+
+**Bad:**
+```ts
+import { assert } from 'chai';
+
+describe('AwesomeDate', () => {
+  it('handles date boundaries', () => {
+    let date: AwesomeDate;
+
+    date = new AwesomeDate('1/1/2015');
+    assert.equal('1/31/2015', date.addDays(30));
+
+    date = new AwesomeDate('2/1/2016');
+    assert.equal('2/29/2016', date.addDays(28));
+
+    date = new AwesomeDate('2/1/2015');
+    assert.equal('3/1/2015', date.addDays(28));
+  });
+});
+```
+
+**Good:**
+```ts
+import { assert } from 'chai';
+
+describe('AwesomeDate', () => {
+  it('handles 30-day months', () => {
+    const date = new AwesomeDate('1/1/2015');
+    assert.equal('1/31/2015', date.addDays(30));
+  });
+
+  it('handles leap year', () => {
+    const date = new AwesomeDate('2/1/2016');
+    assert.equal('2/29/2016', date.addDays(28));
+  });
+
+  it('handles non-leap year', () => {
+    const date = new AwesomeDate('2/1/2015');
+    assert.equal('3/1/2015', date.addDays(28));
+  });
+});
+```
+
+## The name of the test should reveal its intention
+
+**Bad:**
+```ts
+describe('Calendar', () => {
+  it('2/29/2020', () => {
+    // ...
+  });
+
+  it('throws', () => {
+    // ...
+  });
+});
+```
+
+**Good:**
+```ts
+describe('Calendar', () => {
+  it('should handle leap year', () => {
+    // ...
+  });
+
+  it('should throw when format is invalid', () => {
+    // ...
+  });
+});
+```
