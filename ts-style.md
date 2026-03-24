@@ -27,9 +27,17 @@ Clean Code concepts adapted for TypeScript, extended with machine-coded repo sta
 
 ## Introduction
 
-Software engineering principles from Robert C. Martin's *Clean Code*, adapted for TypeScript and extended for machine-coded repositories. This is not a style guide. It is a guide to producing readable, reusable, and refactorable software.
+Clean Code concepts adapted for TypeScript, extended with functional design, machine-readable repository practices, and operational tooling. These guidelines codify decades of computer science and software engineering thinking, from **Turing’s state machines** and **Church’s lambda calculus**, through **John McCarthy’s functional programming**, **Ken Thompson’s Unix philosophy**, to **Robert C. Martin’s Clean Code** and modern TypeScript tooling.
 
-Not every principle has to be strictly followed, and even fewer will be universally agreed upon. These are guidelines codified over years of collective experience. They are a touchstone, not a rulebook.
+These standards are **not a style guide**. They are a framework for producing **readable, reusable, refactorable, and testable software** in repositories consumed by both humans and machines. They emphasize:
+
+* **Meaningful names and domain vocabulary** (McCarthy → DDD)
+* **Functional core, imperative shell** (Church → pure functions)
+* **Composability and discoverability** (Thompson → Unix philosophy)
+* **SOLID, TDD, and immutability** (Martin → Clean Code)
+* **Idempotence, type safety, and machine-readable APIs** (modern TypeScript)
+
+Not every principle must be followed strictly, and fewer will be universally agreed upon. Consider them a **touchstone**, not a rulebook, guiding software design toward clarity, correctness, and maintainability.
 
 **[⬆ back to top](#table-of-contents)**
 
